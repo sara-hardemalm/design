@@ -1,0 +1,286 @@
+body{
+    margin: 0 0 0 0;
+}
+:root {
+ --font-family-roman:"Times New Roman";
+ --background-image-background: url("file:///C:/Users/hards/Documents/design/assets/negative-space-black-forest-dawn.jpg");
+ /* note!! tänkte använda till footer icon. gick inte bra. gick bättre i img src.
+ gav up när dem inte ville i mobil versionen. men ville visa att jag försökte i alla fal*/
+ --image-icon-insta:url("file:///C:/Users/hards/Documents/design/assets/icons/instagram%20white.png");
+ --image-icon-face:url("file:///C:/Users/hards/Documents/design/assets/icons/facebook%20white.png");
+ --image-icon-twitter:ur("file:///C:/Users/hards/Documents/design/assets/icons/twitter%20white.png");
+}
+
+/*font all*/
+@mixin font {
+    font-family:var(--font-family-roman) ;
+}
+/*ul style none*/
+@mixin list {
+ list-style: none;
+}
+
+@mixin socials {
+    list-style: var(--image-icon-insta);
+}
+
+/*nav*/
+header{
+  z-index: 3;
+  position: absolute;
+  width: 100%; /*if no width the nav will just be in a corner*/
+  background-color:rgba(247, 247, 247, 0.219);
+}
+.navcontainer{
+ background-color:transparent;
+ display: flex;
+ flex-direction: row;
+ justify-content: flex-end;
+ padding: 15px 0;
+ align-items: center;
+ height: 40px;
+ width: 98%;
+ 
+}
+ nav{
+    
+    
+    background-color:transparent;
+    width: auto;
+    display: flex;
+    gap:15px;
+    padding: 5px 10px;
+    text-align: right;
+
+ ul{
+    @include list;
+    margin: 0;
+    padding: 0;
+    color:white;
+
+  li{
+     float: left;
+     padding: 0 20px ;
+     margin:15px 0;
+     font-size: 20px;
+     
+     a {
+        text-decoration: none;
+        overflow: hidden;
+        color:white;
+       }
+
+     &:hover {
+       text-decoration: underline white;
+       }
+    }
+} 
+ }   
+     
+/*nav end*/
+
+
+
+/*main landing page*/
+/* landing container 
+to stop background- image from overlapping other containers/divs*/
+.landing-container{
+    z-index: 0;
+    height: 1428px;
+}
+.landing{
+    z-index: 0;
+    background-image: var(--background-image-background);
+    overflow: hidden;
+    background-size: cover;
+    background-repeat: no-repeat;
+    /*background-attachment: fixed;*/
+    background-position: center center;
+    width:100% ;
+    height: 1428px;
+    position:absolute;
+    color:white;
+    p{
+    font-size: 27px;
+    line-height: 50px;
+    }
+    h1{
+     margin-bottom: 3%;
+    }
+    
+}
+.landing-text{
+    margin-top: 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-content: center;
+
+}
+/*main landing page end*/
+h2{
+    display: flex;
+    justify-content: center;
+}
+/*about parent*/
+.about{
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    grid-template-rows: auto auto;
+    padding: 5% 15%;
+    gap: 15px;
+    align-content: center;
+    justify-items: center;
+    
+}
+/*cild flex*/
+.card{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: space-between;
+    margin: 5% 0;
+    width: 320px;
+    border-radius: 10px;
+    
+    img{
+        border-radius: 50%;
+        box-shadow: 0px 0px 13px 0px #333333 ;
+        width: 290px;
+        height: 290px;
+        margin: 17px 0;
+       
+    }
+    .pcontainer{
+        background-color: #d3d3d3;
+        border-radius: 5px;
+        padding:10px;
+        font-size: 12px;
+    }
+}
+/*about end*/
+
+/*Footer*/
+footer{
+    background-color: black;
+    color:white;
+    height: 400px;
+}
+.container-footer{
+   display: flex;
+   flex-direction: row;
+   gap:15%;
+   align-content: center;
+   padding: 5% 16% 0;
+   ul{
+    @include list;
+    font-size: 22px;
+    li {
+        margin:15px 0;
+    }
+   }
+}
+/*icons social media*/
+.icon{
+   padding-right:5px;
+   color:white;
+}
+
+/*Footer end*/
+/*extra*/
+/*about arow*/
+.arowbutton{
+    display: block;
+    text-align: center;
+    margin: 0 50%;
+    padding:30px 0;
+    background-color: transparent;
+    border:transparent;
+    position: absolute;
+    bottom: 10px;
+    a:visited{
+        color:white;
+    }
+    
+}
+/*kontakt arow*/
+.arowbutton2{
+    display: block;
+    text-align: center;
+    margin: 0 auto;
+    padding:30px 0;
+    background-color: transparent;
+    border:transparent;
+    a:visited{
+        color:black;
+    }
+}
+
+/*mobile 426 to fitt all phones*/
+@media (max-width:426px) {
+/*landing text*/
+.landing-text {
+    margin-top: 150%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    p{
+        margin:30px 25px;
+    }
+}
+ /*footer*/
+ footer{
+ height: auto;
+ .container-footer{
+   display: flex;
+   flex-direction: column;
+   padding: 10% 0;
+ }
+ }
+}
+@media (max-width:668px) {
+ /*mobil*/
+ .navicon{
+  background-color: transparent;
+  border: transparent;
+  :active{
+    background-color: rgb(228, 228, 228);
+  }
+ }
+.about{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  padding: 10% 0;
+  width: 100%;
+  height: auto;
+
+ }
+ nav{
+    ul{
+        display: none;
+    }
+ }
+}
+@media (min-width:668px) {
+/*nav button*/
+ .navicon{
+    display: none;
+ }
+}
+
+/*hade inte tid att städa up koden och fixa till flera sass metoder så koden ser snygare ut. 
+har du frågor skicka dom. kan fixa video om det behövs. adhdn krånglar till hur jag ser kod i bland
+*/
+
+/*
+klar 
+03-10-2025 kl:01.25 */
+
+/* funktions koll
+03-10-2025 kl:12.35 */
